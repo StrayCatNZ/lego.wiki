@@ -1,6 +1,6 @@
 Two motor robot base controlled with xbox controller.
 
-```
+```python
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import Motor
 from pybricks.iodevices import XboxController
