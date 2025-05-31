@@ -1,0 +1,28 @@
+Two motor robot base controlled with xbox controller.
+
+```
+from pybricks.hubs import TechnicHub
+from pybricks.pupdevices import Motor
+from pybricks.iodevices import XboxController
+from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait, StopWatch
+
+hub = TechnicHub()
+
+left_motor = Motor(Port.A)
+right_motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
+
+gp = XboxController()
+
+drive = 0
+steer = 0
+
+while True:
+
+    drive = gp.triggers()[1] - gp.triggers()[0]
+    steer = gp.joystick_left()[0]
+
+    left_motor.dc(drive + steer)
+    right_motor.dc(drive - steer)
+'''
