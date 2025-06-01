@@ -14,6 +14,8 @@ from pybricks.tools import wait, StopWatch
 
 hub = TechnicHub()
 
+hub.light.on(Color.RED)
+
 left_motor = Motor(Port.A)
 right_motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
 
