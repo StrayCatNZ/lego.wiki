@@ -24,7 +24,7 @@ steer = 0
 
 while True:
 
-    drive = gp.triggers()[1] - gp.triggers()[0]
+    drive = gp.joystick_left()[1]
     steer = gp.joystick_left()[0]
 
     left_motor.dc(drive + steer)
