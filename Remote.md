@@ -13,25 +13,32 @@ from pybricks.tools import wait, StopWatch
 
 hub = TechnicHub()
 
+hub.light.on(Color.GREEN)
+
 left_motor = Motor(Port.A)
 right_motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
 
 r = Remote()
 
+drive = 0
+steer = 0
+
 while True:
+
     if Button.LEFT_PLUS in r.buttons.pressed():
-        left_motor.dc(30)
-        right_motor.dc(30)
+        drive = 30
     elif Button.LEFT_MINUS in r.buttons.pressed():
-        left_motor.dc(-30)
-        right_motor.dc(-30)
-    elif Button.RIGHT_PLUS in r.buttons.pressed():
-        left_motor.dc(30)
-        right_motor.dc(-30)
-    elif Button.RIGHT_MINUS in r.buttons.pressed():
-        left_motor.dc(-30)
-        right_motor.dc(30)
+        drive = -30
     else:
-        left_motor.dc(0)
-        right_motor.dc(0)
+        drive = 0
+
+    if Button.RIGHT_PLUS in r.buttons.pressed():
+        steer = 30
+    elif Button.RIGHT_MINUS in r.buttons.pressed():
+        steer = -30
+    else:
+        steer = 0
+
+    left_motor.dc(drive - steer)
+    right_motor.dc(drive + steer)
 ```
