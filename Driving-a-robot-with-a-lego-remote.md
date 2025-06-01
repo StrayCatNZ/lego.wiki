@@ -1,5 +1,7 @@
 
-![image](https://github.com/user-attachments/assets/ac42634f-98a6-4707-8050-83d50c37765d)
+![image](https://github.com/user-attachments/assets/b4d87acc-80b0-48d8-8668-b5edd2ab1bd0)
+
+
 
 ```python
 from pybricks.hubs import TechnicHub
