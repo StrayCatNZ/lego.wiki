@@ -19,6 +19,9 @@ right_motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
 
 gp = XboxController()
 
+drive = 0
+steer = 0
+
 while True:
 
     drive = gp.joystick_left()[1]
