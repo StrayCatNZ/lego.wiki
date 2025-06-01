@@ -1,3 +1,3 @@
-[[Driving a robot base with a lego remote]]
+[[Remote]]
 
-[[Driving a robot base with an xbox controller]]
+[[Gamepad]]
