@@ -1,4 +1,4 @@
-Two motor robot base controlled with xbox controller.
+![image](https://github.com/user-attachments/assets/d41a18f2-7106-4d57-ba6f-725d42714e48)
 
 ```python
 from pybricks.hubs import TechnicHub
