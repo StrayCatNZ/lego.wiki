@@ -1,4 +1,5 @@
-Two motor robot base controlled with lego remote. 
+
+![image](https://github.com/user-attachments/assets/ac42634f-98a6-4707-8050-83d50c37765d)
 
 ```python
 from pybricks.hubs import TechnicHub
