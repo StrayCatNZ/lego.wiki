@@ -9,7 +9,6 @@ Just copy and paste this source code into your pybricks file, no need to type ev
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import Motor, Remote
 from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
-from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch
 hub = TechnicHub()
 hub.light.on(Color.GREEN)
