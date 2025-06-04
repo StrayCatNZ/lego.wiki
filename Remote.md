@@ -1,9 +1,10 @@
 Driving a robot base with a lego remote
 
+Building Instructions: [github.com//StrayCatNZ/lego/blob/main/bot1.pdf](/StrayCatNZ/lego/blob/main/bot1.pdf)
+
 ![image](https://github.com/user-attachments/assets/b4d87acc-80b0-48d8-8668-b5edd2ab1bd0)
 
-[Building Instructions](/StrayCatNZ/lego/blob/main/bot1.pdf)
-
+Just copy and paste this source code into your pybricks file, no need to type everything by hand :)
 ```python
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import Motor, Remote
@@ -42,3 +43,5 @@ while True:
     left_motor.dc(drive - steer)
     right_motor.dc(drive + steer)
 ```
+
+Page address: [github.com/StrayCatNZ/lego/wiki/Remote](/StrayCatNZ/lego/wiki/Remote)
