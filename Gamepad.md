@@ -4,7 +4,7 @@ Driving a robot base with an xbox controller
 
 [Building Instructions](/StrayCatNZ/lego/blob/main/bot1.pdf)
 
-Just copy and paste this code into your file, no need to type everything :)
+Just copy and paste this source code into your pybricks file, no need to type everything by hand :)
 ```python
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import Motor
