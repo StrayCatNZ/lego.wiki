@@ -11,7 +11,6 @@ from pybricks.pupdevices import Motor, Remote
 from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch
-
 hub = TechnicHub()
 hub.light.on(Color.GREEN)
 left_motor = Motor(Port.A)
@@ -19,7 +18,6 @@ right_motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
 r = Remote()
 drive = 0
 steer = 0
-
 while True:
     if Button.LEFT_PLUS in r.buttons.pressed():
         drive = 30
