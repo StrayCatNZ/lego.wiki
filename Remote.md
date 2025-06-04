@@ -13,14 +13,10 @@ from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch
 
 hub = TechnicHub()
-
 hub.light.on(Color.GREEN)
-
 left_motor = Motor(Port.A)
 right_motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
-
 r = Remote()
-
 drive = 0
 steer = 0
 
