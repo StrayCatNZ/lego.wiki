@@ -34,4 +34,4 @@ while True:
     right_motor.dc(drive + steer)
 ```
 
-[github.com/StrayCatNZ/lego/wiki/Gamepad](/StrayCatNZ/lego/wiki/Gamepad)
+Page address: [github.com/StrayCatNZ/lego/wiki/Gamepad](/StrayCatNZ/lego/wiki/Gamepad)
