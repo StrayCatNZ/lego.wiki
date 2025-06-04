@@ -1,6 +1,6 @@
 Driving a robot base with an xbox controller
 
-[Building Instructions](/StrayCatNZ/lego/blob/main/bot1.pdf)
+Building Instructions: [github.com//StrayCatNZ/lego/blob/main/bot1.pdf](/StrayCatNZ/lego/blob/main/bot1.pdf)
 
 ![image](https://github.com/user-attachments/assets/d41a18f2-7106-4d57-ba6f-725d42714e48)
 
@@ -34,4 +34,4 @@ while True:
     right_motor.dc(drive + steer)
 ```
 
-[github.com/StrayCatNZ/lego/wiki/Gamepad](https://github.com/StrayCatNZ/lego/wiki/Gamepad)
+[github.com/StrayCatNZ/lego/wiki/Gamepad](/StrayCatNZ/lego/wiki/Gamepad)
