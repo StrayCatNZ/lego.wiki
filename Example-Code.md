@@ -1,6 +1,6 @@
-### Color Light Matrix
+## Color Light Matrix
 
-Turn it on
+### Turn it on
 ```python
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import ColorLightMatrix
@@ -13,7 +13,7 @@ lm = ColorLightMatrix(Port.A)
 lm.on(Color.RED)
 ```
 
-Animate color patterns
+### Animate color patterns
 ```python
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSensor, ColorLightMatrix
@@ -47,7 +47,7 @@ while True:
         sw.reset()
 ```
 
-Rainbow spinny thing.
+### Rainbow spinny thing.
 ```python
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSensor, ColorLightMatrix
@@ -73,9 +73,9 @@ while True:
         lm.on([colors[0], colors[1], colors[2], colors[7], Color.WHITE, colors[3], colors[6], colors[5], colors[4]])
 ```
 
-### Ultrasonic Sensor
+## Ultrasonic Sensor
 
-Turn lights on.
+### Turn lights on.
 ```python
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSensor
@@ -90,7 +90,7 @@ ds = UltrasonicSensor(Port.A)
 ds.lights.on(100)
 ```
 
-Fade lights in and out.
+### Fade lights in and out.
 ```python
 from pybricks.hubs import TechnicHub
 from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSensor
