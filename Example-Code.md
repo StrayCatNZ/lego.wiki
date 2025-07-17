@@ -136,3 +136,87 @@ hub = PrimeHub()
 while True:
     hub.display.icon(Icon.HAPPY)
 ```
+
+### Gamepad Control
+```python
+from pybricks.hubs import PrimeHub
+from pybricks.pupdevices import Motor
+from pybricks.iodevices import XboxController
+from pybricks.parameters import Button, Color, Direction, Port, Side, Stop, Icon
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait, StopWatch, Matrix
+
+hub = PrimeHub(broadcast_channel=66)
+
+hub.light.on(Color.RED)
+
+hub.speaker.beep(500, 200)
+
+hub.display.text("OK");
+
+hub.display.animate(
+[
+Matrix([
+    [0,0,0,0,0],
+    [0,0,1,0,0],
+    [1,0,1,0,1],
+    [0,0,1,0,0],
+    [0,0,0,0,0]
+]) * 100,
+Matrix([
+    [1,0,0,0,0],
+    [0,0,0,1,0],
+    [0,0,1,0,0],
+    [0,1,0,0,0],
+    [0,0,0,0,1]
+]) * 100,
+Matrix([
+    [0,0,1,0,0],
+    [0,0,0,0,0],
+    [0,1,1,1,0],
+    [0,0,0,0,0],
+    [0,0,1,0,0]
+]) * 100,
+Matrix([
+    [0,0,0,0,1],
+    [0,1,0,0,0],
+    [0,0,1,0,0],
+    [0,0,0,1,0],
+    [1,0,0,0,0]
+]) * 100,
+], 200)
+
+left_motor = Motor(Port.A)
+right_motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
+
+gp = XboxController()
+
+hub.speaker.beep(300, 200)
+
+drive = 0
+steer = 0
+
+while True:
+
+    drive = -gp.joystick_left()[1]
+    steer = gp.joystick_left()[0]
+
+    left_motor.dc(drive - steer)
+    right_motor.dc(drive + steer)
+
+    if Button.A in gp.buttons.pressed():
+        hub.ble.broadcast([1, gp.joystick_right()[0], gp.joystick_right()[0]])
+        hub.display.char("1")
+    elif Button.B in gp.buttons.pressed():
+        hub.ble.broadcast([2, gp.joystick_right()[0], gp.joystick_right()[0]])
+        hub.display.char("2")
+    elif Button.X in gp.buttons.pressed():
+        hub.ble.broadcast([3, gp.joystick_right()[0], gp.joystick_right()[0]])
+        hub.display.char("3")
+    elif Button.Y in gp.buttons.pressed():
+        hub.ble.broadcast([4, gp.joystick_right()[0], gp.joystick_right()[0]])
+        hub.display.char("4")
+    else:
+        hub.ble.broadcast(None)
+        hub.display.icon(Icon.HAPPY)
+```
