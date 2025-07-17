@@ -11,7 +11,7 @@ from pybricks.pupdevices import Motor, Remote
 from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from pybricks.tools import wait, StopWatch
 
-hub = TechnicHub()
+hub = TechnicHub(observe_channels=[66])
 
 hub.light.on(Color.GREEN)
 
@@ -26,18 +26,33 @@ steer = 0
 while True:
 
     if Button.LEFT_PLUS in r.buttons.pressed():
-        drive = 30
+        drive = 50
     elif Button.LEFT_MINUS in r.buttons.pressed():
-        drive = -30
+        drive = -50
     else:
         drive = 0
 
     if Button.RIGHT_PLUS in r.buttons.pressed():
-        steer = 30
+        steer = 50
     elif Button.RIGHT_MINUS in r.buttons.pressed():
-        steer = -30
+        steer = -50
     else:
         steer = 0
+
+    if Button.RIGHT in r.buttons.pressed():
+        hub.light.on(Color.RED)
+        r.light.on(Color.RED)
+    elif Button.LEFT in r.buttons.pressed():
+        hub.light.on(Color.GREEN)
+        r.light.on(Color.GREEN)
+    else:
+        hub.light.on(Color.BLUE)
+        r.light.on(Color.BLUE)
+
+    trans = hub.ble.observe(66)
+    if trans and trans[0] == 1:
+        steer = trans[1]
+        drive = trans[2]
 
     left_motor.dc(drive - steer)
     right_motor.dc(drive + steer)
