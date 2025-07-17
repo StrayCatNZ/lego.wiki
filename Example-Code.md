@@ -205,16 +205,16 @@ while True:
     right_motor.dc(drive + steer)
 
     if Button.A in gp.buttons.pressed():
-        hub.ble.broadcast([1, gp.joystick_right()[0], gp.joystick_right()[0]])
+        hub.ble.broadcast([1, gp.joystick_right()[0], gp.joystick_right()[1]])
         hub.display.char("1")
     elif Button.B in gp.buttons.pressed():
-        hub.ble.broadcast([2, gp.joystick_right()[0], gp.joystick_right()[0]])
+        hub.ble.broadcast([2, gp.joystick_right()[0], gp.joystick_right()[1]])
         hub.display.char("2")
     elif Button.X in gp.buttons.pressed():
-        hub.ble.broadcast([3, gp.joystick_right()[0], gp.joystick_right()[0]])
+        hub.ble.broadcast([3, gp.joystick_right()[0], gp.joystick_right()[1]])
         hub.display.char("3")
     elif Button.Y in gp.buttons.pressed():
-        hub.ble.broadcast([4, gp.joystick_right()[0], gp.joystick_right()[0]])
+        hub.ble.broadcast([4, gp.joystick_right()[0], gp.joystick_right()[1]])
         hub.display.char("4")
     else:
         hub.ble.broadcast(None)
