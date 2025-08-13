@@ -106,3 +106,78 @@ while True:
     left_motor.dc(drive - steer)
     right_motor.dc(drive + steer)
 ```
+
+## Balancer
+
+```python
+from pybricks.hubs import TechnicHub
+from pybricks.pupdevices import Motor, ColorSensor
+from pybricks.iodevices import XboxController
+from pybricks.parameters import Port, Direction, Color
+from pybricks.tools import wait, StopWatch
+from pybricks.geometry import Axis
+
+# Initialize motors.
+left = Motor(Port.C, Direction.COUNTERCLOCKWISE)
+right = Motor(Port.D)
+left.reset_angle(0)
+right.reset_angle(0)
+
+xb = XboxController()
+
+# Initialize hub
+hub = TechnicHub()
+
+steering = 0
+reference = 0
+
+# Initialize position buffer for speed calculation.
+DT = 5
+window = int(300 / DT)
+buf = [0] * window
+idx = 0
+angle = 0
+DRIVE_SPEED = 300
+PAUSE = 5000
+
+
+while abs(angle) < 40:
+    # Get angular rate and estimated angle.
+    rate = hub.imu.angular_velocity(Axis.Y)
+    angle += rate * DT / 1000
+
+    # Get motor position.
+    position = (left.angle() + right.angle()) / 2
+
+    # Calculate motor speed.
+    speed = (position - buf[idx]) / (window * DT) * 1000
+    buf[idx] = position
+    idx = (idx + 1) % window
+
+    reference += xb.joystick_left()[1] / 100 * DRIVE_SPEED * DT / 1000 * 2
+
+    # Calculate duty cycle.
+    diff = position - reference
+    duty = 0.018 * rate + 19 * angle + 0.45 * diff + 0.16 * speed
+
+    # Account for battery level and type.
+    duty *= 7200 / hub.battery.voltage()
+
+    # Calculate steering.
+    steering = xb.joystick_left()[0] / 5
+
+    # Apply duty cycle for balancing and steering.
+    left.dc(duty + steering)
+    right.dc(duty - steering)
+
+    # Wait some time.
+    wait(DT)
+
+left.dc(0)
+right.dc(0)
+hub.light.on(Color.RED)
+
+wait(5000)
+
+hub.system.shutdown()
+```
