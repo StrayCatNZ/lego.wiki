@@ -220,3 +220,28 @@ while True:
         hub.ble.broadcast(None)
         hub.display.icon(Icon.HAPPY)
 ```
+
+### Digger
+```python
+from pybricks.hubs import PrimeHub
+from pybricks.iodevices import XboxController
+from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSensor
+from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait, StopWatch
+
+hub = PrimeHub()
+
+swing = Motor(Port.A, Direction.COUNTERCLOCKWISE)
+boom = Motor(Port.B, Direction.COUNTERCLOCKWISE)
+arm = Motor(Port.C, Direction.COUNTERCLOCKWISE)
+bucket = Motor(Port.D, Direction.COUNTERCLOCKWISE)
+
+gp = XboxController()
+
+while True:
+    swing.dc(gp.joystick_left()[0]*2)
+    boom.dc(gp.joystick_left()[1]*2)
+    arm.dc(gp.joystick_right()[1]*2)
+    bucket.dc(gp.joystick_right()[0]*2)
+```
