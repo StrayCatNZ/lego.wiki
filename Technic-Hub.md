@@ -93,6 +93,8 @@ hub.light.on(Color.RED)
 left_motor = Motor(Port.A)
 right_motor = Motor(Port.B, Direction.COUNTERCLOCKWISE)
 
+#aux_motor = Motor(Port.C)
+
 gp = XboxController()
 
 drive = 0
@@ -107,6 +109,9 @@ while True:
 
     left_motor.dc(drive - steer)
     right_motor.dc(drive + steer)
+
+    #aux_motor.dc(gp.joystick_right()[0])
+
 ```
 
 ## Balancer
