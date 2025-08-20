@@ -98,10 +98,12 @@ gp = XboxController()
 drive = 0
 steer = 0
 
+duty_cycle_percent = 50
+
 while True:
 
-    drive = -gp.joystick_left()[1]
-    steer = gp.joystick_left()[0]
+    drive = -gp.joystick_left()[1] * 0.01 * duty_cycle_percent
+    steer = gp.joystick_left()[0] * 0.01 * duty_cycle_percent
 
     left_motor.dc(drive - steer)
     right_motor.dc(drive + steer)
