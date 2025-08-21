@@ -213,7 +213,7 @@ while True:
         motor1.dc(0)
 ```
 
-##Distance Sensor
+## Distance Sensor
 
 ```python
 from pybricks.hubs import TechnicHub
