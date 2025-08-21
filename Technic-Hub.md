@@ -188,3 +188,47 @@ wait(5000)
 
 hub.system.shutdown()
 ```
+
+## Color Sensor
+
+```python
+from pybricks.hubs import TechnicHub
+from pybricks.pupdevices import Motor, ColorSensor
+from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait, StopWatch
+
+hub = TechnicHub()
+
+motor1 = Motor(Port.A)
+
+cs = ColorSensor(Port.D)
+
+while True:
+    if cs.color == Color.YELLOW:
+        motor1.dc(50)
+    elif cs.color == Color.RED:
+        motor1.dc(-50)
+    else:
+        motor1.dc(0)
+```
+
+##Distance Sensor
+
+```python
+from pybricks.hubs import TechnicHub
+from pybricks.pupdevices import Motor, UltrasonicSensor
+from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait, StopWatch
+
+hub = TechnicHub()
+
+motor1 = Motor(Port.A)
+
+ds = UltrasonicSensor(Port.D)
+
+while True:
+    motor1.dc(ds.distance)
+
+```
